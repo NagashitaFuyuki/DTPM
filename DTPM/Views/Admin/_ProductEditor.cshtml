@@ -1,0 +1,315 @@
+@model ProductEditorViewModel
+<section class="mx-auto max-w-3xl px-4 py-10 sm:px-6"><a asp-action="Products" class="text-sm font-bold text-brand-600">← Danh sách sản phẩm</a><h1 class="mt-4 text-3xl font-black">@(Model.Id is null ? "Thêm sản phẩm" : "Sửa sản phẩm và serial")</h1><p class="mt-2 text-sm text-slate-500">CPU, VGA, RAM và linh kiện máy tính phải nhập đúng thông số kỹ thuật theo danh mục.</p>
+@if (TempData["Debug"] is string dbg) { <p class="mt-3 rounded-xl bg-yellow-100 p-3 text-xs font-mono text-yellow-900"><b>DEBUG ModelState:</b> @dbg</p> }
+<form method="post" class="mt-6 space-y-5 rounded-2xl bg-white p-6 shadow-sm">
+<div asp-validation-summary="All" class="rounded-xl bg-rose-50 p-3 text-sm text-rose-700"></div>
+@if (!ViewData.ModelState.IsValid) {
+  <ul class="rounded-xl bg-amber-50 p-3 text-xs text-amber-800">
+    @foreach (var kv in ViewData.ModelState) {
+      foreach (var err in kv.Value!.Errors) {
+        <li><b>[@kv.Key]</b> @err.ErrorMessage</li>
+      }
+    }
+  </ul>
+}
+<input asp-for="Id" type="hidden"/>
+
+<div class="grid gap-4 sm:grid-cols-2">
+  <label class="text-sm font-bold">Tên sản phẩm
+    <input asp-for="Name" class="mt-1 w-full rounded-xl border p-3 font-normal"/>
+  </label>
+  <label class="text-sm font-bold">Giá bán
+    <input asp-for="Price" type="number" class="mt-1 w-full rounded-xl border p-3 font-normal"/>
+  </label>
+  <label class="text-sm font-bold">Danh mục
+    <select asp-for="CategoryId" id="category" class="mt-1 w-full rounded-xl border p-3 font-normal">
+      @foreach(var item in Model.Categories){<option value="@item.Id" data-type="@ProductComponentService.GetType(item.Name)">@item.Name</option>}
+    </select>
+  </label>
+  <label class="text-sm font-bold">Thương hiệu
+    <select asp-for="BrandId" class="mt-1 w-full rounded-xl border p-3 font-normal">
+      @foreach(var item in Model.Brands){<option value="@item.Id">@item.Name</option>}
+    </select>
+  </label>
+  <label class="text-sm font-bold">Tên ảnh <span class="font-normal text-slate-400">(wwwroot/image/...)</span>
+    <input asp-for="ImageUrl" placeholder="vd: rtx-5070.jpg" class="mt-1 w-full rounded-xl border p-3 font-normal"/>
+    <span asp-validation-for="ImageUrl" class="text-xs text-rose-600"></span>
+  </label>
+  <label class="text-sm font-bold">Bảo hành (tháng)
+    <input asp-for="WarrantyMonths" type="number" class="mt-1 w-full rounded-xl border p-3 font-normal"/>
+  </label>
+  <label class="text-sm font-bold">Số lượng tồn
+    <input asp-for="Quantity" type="number" min="0" class="mt-1 w-full rounded-xl border p-3 font-normal"/>
+  </label>
+</div>
+
+<div data-spec="CPU" class="spec hidden rounded-xl bg-blue-50 p-4">
+  <p class="font-bold text-brand-700">Thông số CPU</p>
+  <div class="mt-3 grid gap-3 sm:grid-cols-2">
+    <label class="spec-label">Dòng chip (Intel / AMD)
+      <input asp-for="ChipBrand" class="spec-input"/>
+    </label>
+    <label class="spec-label">Thế hệ
+      <input asp-for="Generation" type="number" class="spec-input"/>
+    </label>
+    <label class="spec-label">Mã CPU (vd: i5-14600)
+      <input asp-for="ModelNumber" class="spec-input"/>
+    </label>
+    <label class="spec-label">Hậu tố (K, F, X…)
+      <input asp-for="Suffix" class="spec-input"/>
+    </label>
+    <label class="spec-label">Socket
+      <select asp-for="Socket" class="spec-input">
+        <option value="LGA1700">LGA1700 (Intel 12th-14th gen)</option>
+        <option value="LGA1200">LGA1200 (Intel 10th-11th gen)</option>
+        <option value="AM5">AM5 (AMD Ryzen 7000+)</option>
+        <option value="AM4">AM4 (AMD Ryzen 1000-5000)</option>
+      </select>
+    </label>
+    <label class="spec-label">Số nhân
+      <input asp-for="Cores" type="number" class="spec-input"/>
+    </label>
+    <label class="spec-label">Số luồng
+      <input asp-for="Threads" type="number" class="spec-input"/>
+    </label>
+    <label class="spec-label">TDP (W)
+      <input asp-for="Tdp" type="number" class="spec-input"/>
+    </label>
+  </div>
+</div>
+
+<div data-spec="GPU" class="spec hidden rounded-xl bg-blue-50 p-4">
+  <p class="font-bold text-brand-700">Thông số VGA</p>
+  <div class="mt-3 grid gap-3 sm:grid-cols-2">
+    <label class="spec-label">Hãng chip
+      <select asp-for="ChipBrand" class="spec-input">
+        <option value="NVIDIA">NVIDIA</option>
+        <option value="AMD">AMD</option>
+      </select>
+    </label>
+    <label class="spec-label">Series (vd: RTX 5000)
+      <input asp-for="Series" class="spec-input"/>
+    </label>
+    <label class="spec-label">Hậu tố
+      <input asp-for="Suffix" class="spec-input"/>
+    </label>
+    <label class="spec-label">VRAM (GB)
+      <input asp-for="Capacity" type="number" class="spec-input"/>
+    </label>
+    <label class="spec-label">Chuẩn bộ nhớ (vd: GDDR7)
+      <input asp-for="MemoryType" class="spec-input"/>
+    </label>
+    <label class="spec-label">TDP (W)
+      <input asp-for="Tdp" type="number" class="spec-input"/>
+    </label>
+    <label class="spec-label">Chiều dài card (mm)
+      <input asp-for="GpuLength" type="number" class="spec-input"/>
+    </label>
+    <label class="spec-label">Phiên bản
+      <input asp-for="Version" class="spec-input"/>
+    </label>
+  </div>
+</div>
+
+<div data-spec="RAM" class="spec hidden rounded-xl bg-blue-50 p-4">
+  <p class="font-bold text-brand-700">Thông số RAM</p>
+  <div class="mt-3 grid gap-3 sm:grid-cols-2">
+    <label class="spec-label">Dung lượng (GB)
+      <input asp-for="Capacity" type="number" class="spec-input"/>
+    </label>
+    <label class="spec-label">Loại
+      <select asp-for="MemoryType" class="spec-input">
+        <option value="DDR5">DDR5</option>
+        <option value="DDR4">DDR4</option>
+      </select>
+    </label>
+    <label class="spec-label">Bus (MHz)
+      <input asp-for="Bus" type="number" class="spec-input"/>
+    </label>
+    <label class="spec-label">Số thanh
+      <input asp-for="StickCount" type="number" class="spec-input"/>
+    </label>
+    <label class="spec-label">Phiên bản
+      <input asp-for="Version" class="spec-input"/>
+    </label>
+  </div>
+</div>
+
+<div data-spec="MAIN" class="spec hidden rounded-xl bg-blue-50 p-4">
+  <p class="font-bold text-brand-700">Thông số Mainboard</p>
+  <div class="mt-3 grid gap-3 sm:grid-cols-2">
+    <label class="spec-label">Chipset (vd: B760 / X870)
+      <input asp-for="Series" class="spec-input"/>
+    </label>
+    <label class="spec-label">Socket
+      <select asp-for="Socket" class="spec-input">
+        <option value="LGA1700">LGA1700 (Intel 12th-14th gen)</option>
+        <option value="LGA1200">LGA1200 (Intel 10th-11th gen)</option>
+        <option value="AM5">AM5 (AMD Ryzen 7000+)</option>
+        <option value="AM4">AM4 (AMD Ryzen 1000-5000)</option>
+      </select>
+    </label>
+    <label class="spec-label">Kích thước
+      <select asp-for="FormFactor" class="spec-input">
+        <option value="ATX">ATX</option>
+        <option value="mATX">mATX</option>
+        <option value="ITX">ITX</option>
+      </select>
+    </label>
+    <label class="spec-label">Loại RAM hỗ trợ
+      <select asp-for="RamType" class="spec-input">
+        <option value="DDR5">DDR5</option>
+        <option value="DDR4">DDR4</option>
+      </select>
+    </label>
+    <label class="spec-label">Phiên bản
+      <input asp-for="Version" class="spec-input"/>
+    </label>
+  </div>
+</div>
+
+<div data-spec="STORAGE" class="spec hidden rounded-xl bg-blue-50 p-4">
+  <p class="font-bold text-brand-700">Thông số ổ cứng</p>
+  <div class="mt-3 grid gap-3 sm:grid-cols-2">
+    <label class="spec-label">Loại ổ cứng
+      <select asp-for="StorageKind" class="spec-input">
+        <option value="SSD">SSD</option>
+        <option value="HDD">HDD</option>
+      </select>
+    </label>
+    <label class="spec-label">Dung lượng (GB)
+      <input asp-for="Capacity" type="number" class="spec-input"/>
+    </label>
+    <label class="spec-label">Loại SSD (NVMe / SATA)
+      <input asp-for="MemoryType" class="spec-input"/>
+    </label>
+    <label class="spec-label">Tốc độ đọc SSD (MB/s)
+      <input asp-for="ReadSpeed" type="number" class="spec-input"/>
+    </label>
+    <label class="spec-label">Tốc độ quay HDD (RPM)
+      <input asp-for="Rpm" type="number" class="spec-input"/>
+    </label>
+    <label class="spec-label">Phiên bản
+      <input asp-for="Version" class="spec-input"/>
+    </label>
+  </div>
+</div>
+
+<div data-spec="PSU" class="spec hidden rounded-xl bg-blue-50 p-4">
+  <p class="font-bold text-brand-700">Thông số nguồn</p>
+  <div class="mt-3 grid gap-3 sm:grid-cols-2">
+    <label class="spec-label">Công suất (W)
+      <input asp-for="Wattage" type="number" class="spec-input"/>
+    </label>
+    <label class="spec-label">Chứng nhận (vd: 80 Plus Gold)
+      <input asp-for="Certification" class="spec-input"/>
+    </label>
+    <label class="spec-label">Phiên bản
+      <input asp-for="Version" class="spec-input"/>
+    </label>
+    <label class="spec-label flex items-center gap-2 pt-5 font-normal">
+      <input asp-for="Modular" type="checkbox" class="h-4 w-4"/> Modular
+    </label>
+  </div>
+</div>
+
+<div data-spec="COOLER" class="spec hidden rounded-xl bg-blue-50 p-4">
+  <p class="font-bold text-brand-700">Thông số tản nhiệt</p>
+  <div class="mt-3 grid gap-3 sm:grid-cols-2">
+    <label class="spec-label">Loại (khí / nước)
+      <input asp-for="MemoryType" class="spec-input"/>
+    </label>
+    <label class="spec-label">Kích thước (mm)
+      <input asp-for="Size" type="number" class="spec-input"/>
+    </label>
+    <label class="spec-label">Socket hỗ trợ
+      <input asp-for="Socket" class="spec-input"/>
+    </label>
+    <label class="spec-label">Phiên bản
+      <input asp-for="Version" class="spec-input"/>
+    </label>
+  </div>
+</div>
+
+<div data-spec="CASE" class="spec hidden rounded-xl bg-blue-50 p-4">
+  <p class="font-bold text-brand-700">Thông số vỏ máy</p>
+  <div class="mt-3 grid gap-3 sm:grid-cols-2">
+    <label class="spec-label">Kích thước
+      <select asp-for="FormFactor" class="spec-input">
+        <option value="ATX">ATX</option>
+        <option value="mATX">mATX</option>
+        <option value="ITX">ITX</option>
+      </select>
+    </label>
+    <label class="spec-label">Màu sắc
+      <input asp-for="Color" class="spec-input"/>
+    </label>
+    <label class="spec-label">GPU tối đa (mm)
+      <input asp-for="MaxGpuLength" type="number" class="spec-input"/>
+    </label>
+    <label class="spec-label">Phiên bản
+      <input asp-for="Version" class="spec-input"/>
+    </label>
+  </div>
+</div>
+
+<div data-spec="FAN" class="spec hidden rounded-xl bg-blue-50 p-4">
+  <p class="font-bold text-brand-700">Thông số quạt case</p>
+  <div class="mt-3 grid gap-3 sm:grid-cols-2">
+    <label class="spec-label">Kích thước (mm)
+      <input asp-for="Size" type="number" class="spec-input"/>
+    </label>
+    <label class="spec-label">Số lượng
+      <input asp-for="FanCount" type="number" class="spec-input"/>
+    </label>
+    <label class="spec-label">Phiên bản
+      <input asp-for="Version" class="spec-input"/>
+    </label>
+    <label class="spec-label flex items-center gap-2 pt-5 font-normal">
+      <input asp-for="HasLed" type="checkbox" class="h-4 w-4"/> Có LED
+    </label>
+  </div>
+</div>
+
+<label class="block text-sm font-bold">Mô tả
+  <textarea asp-for="Note" rows="3" class="mt-1 w-full rounded-xl border p-3 font-normal"></textarea>
+</label>
+<label class="block text-sm font-bold">Serial number <span class="font-normal text-slate-500">(mỗi dòng một serial)</span>
+  <textarea asp-for="Serials" rows="10" class="mt-1 w-full rounded-xl border p-3 font-mono text-sm font-normal"></textarea>
+</label>
+<span asp-validation-for="Serials" class="text-sm text-rose-600"></span>
+<button class="rounded-xl bg-brand-600 px-5 py-3 text-sm font-bold text-white">Lưu sản phẩm, thông số và serial</button>
+</form>
+</section>
+
+<style>
+  .spec-label { display:flex; flex-direction:column; font-size:.8125rem; font-weight:600; color:#374151; gap:.25rem; }
+  .spec-input { width:100%; border:1px solid #cbd5e1; border-radius:.6rem; padding:.55rem .75rem; font-size:.875rem; background:#fff; }
+  .spec-input:focus { outline:2px solid #6366f1; outline-offset:1px; }
+</style>
+<script>
+const category = document.getElementById('category');
+const form = document.querySelector('form');
+
+function specs() {
+  const type = category.options[category.selectedIndex].dataset.type || '';
+  document.querySelectorAll('.spec').forEach(x => {
+    const active = x.dataset.spec === type;
+    x.classList.toggle('hidden', !active);
+    // Chỉ disable khi ẩn, để hiển thị bình thường khi active
+    x.querySelectorAll('input,select,textarea').forEach(f => f.disabled = !active);
+  });
+}
+
+// Trước khi submit: disable panel ẩn (không gửi lên server), enable panel active
+form?.addEventListener('submit', () => {
+  const type = category.options[category.selectedIndex].dataset.type || '';
+  document.querySelectorAll('.spec').forEach(x => {
+    const active = x.dataset.spec === type;
+    x.querySelectorAll('input,select,textarea').forEach(f => f.disabled = !active);
+  });
+});
+
+category?.addEventListener('change', specs);
+specs();
+</script>

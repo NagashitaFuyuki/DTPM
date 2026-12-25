@@ -1,0 +1,197 @@
+@model HomeViewModel
+@{ ViewData["Title"] = "Linh kiện & PC cấu hình — Fuyuki"; }
+
+<!-- ── HERO ── -->
+<section class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900">
+  <!-- Background grid pattern -->
+  <div class="pointer-events-none absolute inset-0 opacity-10"
+       style="background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px); background-size: 48px 48px;"></div>
+
+  <div class="relative mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8 lg:py-28">
+
+    <!-- Left: copy -->
+    <div>
+      <span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/40 bg-cyan-500/10 px-3 py-1 text-xs font-bold tracking-widest text-cyan-400 uppercase">
+        Fuyuki PC Store
+      </span>
+      <h1 class="mt-5 font-heading text-4xl font-700 leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
+        Đúng linh kiện,<br>
+        <span class="text-cyan-400">đúng hiệu năng.</span>
+      </h1>
+      <p class="mt-6 max-w-md text-base leading-7 text-slate-300">
+        Linh kiện chính hãng, cấu hình tương thích được kiểm định và bảo hành minh bạch tại Fuyuki.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a asp-controller="Products" asp-action="Index"
+           class="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:bg-brand-700 hover:shadow-md cursor-pointer focus-visible:ring-2 focus-visible:ring-brand-400">
+          Xem tất cả sản phẩm
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>
+        </a>
+        <a asp-controller="Build" asp-action="Index"
+           class="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur transition-all duration-200 hover:bg-white/20 cursor-pointer">
+          Tự chọn PC
+        </a>
+      </div>
+
+      <!-- Trust badges -->
+      <div class="mt-10 flex flex-wrap gap-5">
+        <div class="flex items-center gap-2 text-sm text-slate-400">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" class="text-cyan-500" aria-hidden="true"><path d="M208,40H48A16,16,0,0,0,32,56V200a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V56A16,16,0,0,0,208,40ZM82.34,141.66a8,8,0,0,1-11.32-11.32l40-40a8,8,0,0,1,11.32,0l20,20,34.34-34.34a8,8,0,0,1,11.32,11.32l-40,40a8,8,0,0,1-11.32,0l-20-20Z"/></svg>
+          Hàng chính hãng
+        </div>
+        <div class="flex items-center gap-2 text-sm text-slate-400">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" class="text-cyan-500" aria-hidden="true"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM176,88a48,48,0,1,1-48-48A48.05,48.05,0,0,1,176,88Zm-48,32a16,16,0,1,0-16-16A16,16,0,0,0,128,120Zm0,16a40,40,0,0,0-30.14,13.72A72,72,0,0,0,128,168a72,72,0,0,0,30.14-18.28A40,40,0,0,0,128,136Z"/></svg>
+          Bảo hành minh bạch
+        </div>
+        <div class="flex items-center gap-2 text-sm text-slate-400">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" class="text-cyan-500" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm40-68a28,28,0,0,1-28,28H128a8,8,0,0,1,0-16h12a12,12,0,0,0,0-24H116a28,28,0,0,1,0-56h12a8,8,0,0,1,0,16H116a12,12,0,0,0,0,24h12A28,28,0,0,1,168,148Zm-52-72a8,8,0,0,1,8-8h4a8,8,0,0,1,0,16h-4A8,8,0,0,1,116,76Zm0,104a8,8,0,0,1,8-8h4a8,8,0,0,1,0,16h-4A8,8,0,0,1,116,180Z"/></svg>
+          Thanh toán COD
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: feature card -->
+    <div class="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm">
+      <p class="text-xs font-bold tracking-widest text-cyan-400 uppercase">Fuyuki Configurator</p>
+      <p class="mt-6 font-heading text-3xl font-700 text-white">CPU · VGA · Mainboard · RAM</p>
+      <p class="mt-3 text-slate-300">Kiểm tra tương thích từng linh kiện, tự build cấu hình theo ngân sách.</p>
+      <div class="mt-8 grid grid-cols-2 gap-3">
+        @{
+          var specs = new[] {
+            ("Intel / AMD", "Nền tảng CPU"),
+            ("NVIDIA / AMD", "Card đồ họa"),
+            ("DDR4 / DDR5", "RAM tương thích"),
+            ("NVMe / SATA", "Ổ cứng SSD")
+          };
+        }
+        @foreach (var (val, label) in specs) {
+          <div class="rounded-xl border border-white/10 bg-white/5 p-3">
+            <p class="text-sm font-bold text-white">@val</p>
+            <p class="mt-0.5 text-xs text-slate-400">@label</p>
+          </div>
+        }
+      </div>
+      <a asp-controller="Build" asp-action="Index"
+         class="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 text-sm font-bold text-slate-900 shadow-sm transition-all duration-200 hover:bg-cyan-400 cursor-pointer">
+        Bắt đầu chọn cấu hình
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── DANH MỤC ── -->
+<section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+  <div class="flex items-end justify-between">
+    <div>
+      <p class="text-xs font-bold tracking-widest text-brand-600 uppercase">Danh mục</p>
+      <h2 class="mt-1 font-heading text-2xl font-700">Chọn linh kiện theo nhu cầu</h2>
+    </div>
+    <a asp-controller="Products" asp-action="Index"
+       class="hidden items-center gap-1 text-sm font-bold text-brand-600 transition-colors hover:text-brand-700 cursor-pointer sm:flex">
+      Xem tất cả
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>
+    </a>
+  </div>
+
+  <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8">
+    @foreach (var category in Model.Categories) {
+      <a asp-controller="Products" asp-action="Index" asp-route-category="@category.Name"
+         class="group flex flex-col items-center rounded-2xl border border-slate-100 bg-white p-4 text-center shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-200 hover:shadow-soft cursor-pointer">
+        <span class="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600 transition-colors group-hover:bg-cyan-50 group-hover:text-cyan-600">
+          <!-- Generic chip icon (Phosphor Circuit Board) -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M200,80H176V56a16,16,0,0,0-16-16H96A16,16,0,0,0,80,56V80H56A16,16,0,0,0,40,96v64a16,16,0,0,0,16,16H80v24a16,16,0,0,0,16,16h64a16,16,0,0,0,16-16V176h24a16,16,0,0,0,16-16V96A16,16,0,0,0,200,80Zm0,80H176a16,16,0,0,0-16,16v24H96V176a16,16,0,0,0-16-16H56V96H80A16,16,0,0,0,96,80V56h64V80a16,16,0,0,0,16,16h24ZM112,120a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H120A8,8,0,0,1,112,120Z"/></svg>
+        </span>
+        <p class="mt-3 text-xs font-bold leading-tight text-slate-700 group-hover:text-cyan-700">@category.Name</p>
+      </a>
+    }
+  </div>
+</section>
+
+<!-- ── SẢN PHẨM NỔI BẬT ── -->
+<section class="bg-white py-14">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex items-end justify-between">
+      <div>
+        <p class="text-xs font-bold tracking-widest text-brand-600 uppercase">Sản phẩm nổi bật</p>
+        <h2 class="mt-1 font-heading text-2xl font-700">Mới nhất tại Fuyuki</h2>
+      </div>
+      <a asp-controller="Products" asp-action="Index"
+         class="hidden items-center gap-1 text-sm font-bold text-brand-600 transition-colors hover:text-brand-700 cursor-pointer sm:flex">
+        Tất cả sản phẩm
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg>
+      </a>
+    </div>
+
+    <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      @foreach (var product in Model.FeaturedProducts) {
+        <article class="product-card group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-card transition-all duration-200 hover:-translate-y-1 hover:shadow-soft">
+          <a asp-controller="Products" asp-action="Details" asp-route-id="@product.Id" class="block cursor-pointer">
+            <div class="relative grid h-48 place-items-center bg-slate-50 p-5">
+              <span class="absolute left-3 top-3 rounded-lg bg-white px-2 py-1 text-[10px] font-bold text-brand-600 shadow-sm">
+                @product.IdLoaiSpNavigation.Name
+              </span>
+              @{
+                var qty = product.Soluong;
+                var (stockClass, stockLabel) = qty <= 0 ? ("text-rose-600 bg-rose-50", "Hết hàng")
+                  : qty < 5 ? ("text-amber-700 bg-amber-50", $"Còn {qty}")
+                  : ("text-emerald-700 bg-emerald-50", "Còn hàng");
+              }
+              <span class="absolute right-3 top-3 rounded-lg px-2 py-1 text-[10px] font-bold @stockClass">
+                @stockLabel
+              </span>
+              <img src="~/image/@product.Url" alt="@product.Name"
+                   class="max-h-36 w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                   onerror="this.onerror=null;this.src='/image/product-placeholder.svg';" loading="lazy" />
+            </div>
+            <div class="p-4">
+              <p class="text-xs font-semibold text-slate-400">@product.IdBrandNavigation.Name · BH @product.TgBh tháng</p>
+              <h3 class="mt-1.5 line-clamp-2 text-sm font-bold leading-5 text-slate-900 transition-colors group-hover:text-brand-600">
+                @product.Name
+              </h3>
+              <div class="mt-4 flex items-center justify-between">
+                <p class="font-heading text-base font-700 text-slate-900">@product.GiaBan.ToString("N0")₫</p>
+                <form asp-controller="Cart" asp-action="AddProduct" method="post">
+                  <input type="hidden" name="productId" value="@product.Id" />
+                  <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString" />
+                  <button class="rounded-lg bg-cyan-500 px-3 py-2 text-xs font-bold text-slate-900 shadow-sm transition-all duration-200 hover:bg-cyan-400 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 disabled:bg-slate-100 disabled:text-slate-400"
+                          @(product.Soluong <= 0 ? "disabled" : "")
+                          onclick="event.stopPropagation(); showToast('Đã thêm vào giỏ hàng')">
+                    @(product.Soluong > 0 ? "Thêm" : "Hết hàng")
+                  </button>
+                </form>
+              </div>
+            </div>
+          </a>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY FUYUKI ── -->
+<section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+  <div class="text-center">
+    <p class="text-xs font-bold tracking-widest text-brand-600 uppercase">Tại sao chọn Fuyuki?</p>
+    <h2 class="mt-2 font-heading text-2xl font-700">Cam kết từ chúng tôi</h2>
+  </div>
+  <div class="mt-9 grid gap-5 sm:grid-cols-3">
+    @{
+      var features = new[] {
+        ("Chính hãng 100%", "Toàn bộ linh kiện nhập từ nhà phân phối chính thức, có tem bảo hành đầy đủ.", "#1D6FE8"),
+        ("Kiểm tra tương thích", "Hệ thống tự động kiểm tra CPU — Main — RAM — PSU trước khi bạn đặt hàng.", "#06B6D4"),
+        ("Hỗ trợ sau mua", "Đội ngũ kỹ thuật tư vấn và hỗ trợ trong suốt thời gian bảo hành.", "#1557C0"),
+      };
+    }
+    @foreach (var (title, desc, _) in features) {
+      <div class="rounded-2xl border border-slate-100 bg-white p-6 shadow-card">
+        <div class="grid h-10 w-10 place-items-center rounded-xl bg-brand-50">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" class="text-brand-600" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>
+        </div>
+        <h3 class="mt-4 font-heading text-base font-700 text-slate-900">@title</h3>
+        <p class="mt-2 text-sm leading-6 text-slate-500">@desc</p>
+      </div>
+    }
+  </div>
+</section>

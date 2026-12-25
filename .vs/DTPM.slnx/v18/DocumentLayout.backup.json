@@ -1,0 +1,59 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Fuyuki\\source\\repos\\DTPM\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{2A962B87-0D0C-C8F8-BCAC-E8157812B9B6}|DTPM\\DTPM.csproj|c:\\users\\fuyuki\\source\\repos\\dtpm\\dtpm\\views\\build\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2A962B87-0D0C-C8F8-BCAC-E8157812B9B6}|DTPM\\DTPM.csproj|solutionrelative:dtpm\\views\\build\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2A962B87-0D0C-C8F8-BCAC-E8157812B9B6}|DTPM\\DTPM.csproj|c:\\users\\fuyuki\\source\\repos\\dtpm\\dtpm\\views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2A962B87-0D0C-C8F8-BCAC-E8157812B9B6}|DTPM\\DTPM.csproj|solutionrelative:dtpm\\views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Fuyuki\\source\\repos\\DTPM\\DTPM\\Views\\Build\\Index.cshtml",
+              "RelativeDocumentMoniker": "DTPM\\Views\\Build\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Fuyuki\\source\\repos\\DTPM\\DTPM\\Views\\Build\\Index.cshtml",
+              "RelativeToolTip": "DTPM\\Views\\Build\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAABNAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-30T15:48:32.665Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Fuyuki\\source\\repos\\DTPM\\DTPM\\Views\\Cart\\Index.cshtml",
+              "RelativeDocumentMoniker": "DTPM\\Views\\Cart\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Fuyuki\\source\\repos\\DTPM\\DTPM\\Views\\Cart\\Index.cshtml",
+              "RelativeToolTip": "DTPM\\Views\\Cart\\Index.cshtml",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAAABcAAABKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-29T17:51:11.6Z",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
